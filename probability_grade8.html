@@ -1,0 +1,1261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Probability — Year 8 Mathematics</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --white: #ffffff;
+    --bg: #f7f9fc;
+    --text: #1a1f2e;
+    --muted: #6b7280;
+    --border: #e2e8f0;
+
+    /* Topic colours */
+    --venn-hue: #e8531a;
+    --venn-light: #fff3ee;
+    --venn-mid: #f9cbb7;
+    --table-hue: #0e9e7e;
+    --table-light: #edfaf5;
+    --table-mid: #a7e8d8;
+    --tree-hue: #7c3aed;
+    --tree-light: #f3effe;
+    --tree-mid: #c4b0f8;
+
+    /* Hero */
+    --hero-bg: #ddeeff;
+    --hero-accent: #3b82f6;
+
+    --radius: 14px;
+    --shadow: 0 2px 18px rgba(0,0,0,0.07);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--hero-bg);
+    padding: 56px 24px 44px;
+    text-align: center;
+    border-bottom: 3px solid #b8d4f0;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-emoji { font-size: 3rem; }
+  .hero h1 {
+    font-size: clamp(1.9rem, 5vw, 3rem);
+    font-weight: 900;
+    color: var(--text);
+    margin: 10px 0 6px;
+    letter-spacing: -0.5px;
+  }
+  .hero p {
+    font-size: 1.1rem;
+    color: #4b5563;
+    max-width: 560px;
+    margin: 0 auto;
+  }
+  .hero-tags {
+    margin-top: 18px;
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .hero-tag {
+    padding: 5px 16px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 700;
+  }
+  .hero-tag.venn { background: var(--venn-mid); color: #7a2300; }
+  .hero-tag.table { background: var(--table-mid); color: #064e3b; }
+  .hero-tag.tree { background: var(--tree-mid); color: #3b0764; }
+
+  /* ── NAV ── */
+  .sticky-nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: white;
+    border-bottom: 2px solid var(--border);
+    display: flex;
+    justify-content: center;
+    gap: 4px;
+    padding: 0 16px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+  .nav-btn {
+    padding: 13px 20px;
+    border: none;
+    background: none;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.92rem;
+    font-weight: 700;
+    cursor: pointer;
+    color: var(--muted);
+    border-bottom: 3px solid transparent;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .nav-btn:hover { color: var(--text); }
+  .nav-btn.active-venn { color: var(--venn-hue); border-color: var(--venn-hue); }
+  .nav-btn.active-table { color: var(--table-hue); border-color: var(--table-hue); }
+  .nav-btn.active-tree { color: var(--tree-hue); border-color: var(--tree-hue); }
+  .nav-btn.active-quiz { color: var(--hero-accent); border-color: var(--hero-accent); }
+
+  /* ── SECTIONS ── */
+  .section {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 52px 20px;
+    scroll-margin-top: 64px;
+  }
+
+  .topic-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 28px;
+  }
+  .topic-icon {
+    width: 52px; height: 52px;
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.6rem;
+    flex-shrink: 0;
+  }
+  .venn .topic-icon { background: var(--venn-light); }
+  .table-sec .topic-icon { background: var(--table-light); }
+  .tree-sec .topic-icon { background: var(--tree-light); }
+  .topic-header h2 { font-size: 1.75rem; font-weight: 900; letter-spacing: -0.3px; }
+  .venn .topic-header h2 { color: var(--venn-hue); }
+  .table-sec .topic-header h2 { color: var(--table-hue); }
+  .tree-sec .topic-header h2 { color: var(--tree-hue); }
+
+  .prose { font-size: 1.01rem; color: #374151; margin-bottom: 16px; }
+  .prose strong { color: var(--text); }
+
+  /* ── CARDS ── */
+  .card {
+    background: white;
+    border-radius: var(--radius);
+    padding: 22px 24px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow);
+    border-left: 5px solid var(--border);
+  }
+  .card.venn-card { border-color: var(--venn-hue); }
+  .card.table-card { border-color: var(--table-hue); }
+  .card.tree-card { border-color: var(--tree-hue); }
+  .card.tip { border-color: #f59e0b; background: #fffbeb; }
+  .card.tip::before { content: "💡 Tip"; display: block; font-weight: 800; color: #b45309; margin-bottom: 8px; }
+  .card.tricky { border-color: #ef4444; background: #fff5f5; }
+  .card.tricky::before { content: "⚠️ Tricky Situation"; display: block; font-weight: 800; color: #b91c1c; margin-bottom: 8px; }
+  .card h3 { font-size: 1.05rem; font-weight: 800; margin-bottom: 8px; }
+
+  /* ── FORMULA HIGHLIGHT ── */
+  .formula {
+    background: var(--bg);
+    border: 2px dashed var(--border);
+    border-radius: 10px;
+    padding: 12px 18px;
+    font-family: 'Fira Code', monospace;
+    font-size: 1rem;
+    margin: 12px 0;
+    text-align: center;
+    color: var(--text);
+  }
+  .formula span { color: var(--hero-accent); font-weight: 600; }
+
+  /* divider */
+  .divider { border: none; border-top: 2px solid var(--border); margin: 40px 0; }
+
+  /* ── INTERACTIVE CANVASES ── */
+  .interactive-box {
+    background: white;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 22px 24px;
+    margin-bottom: 24px;
+  }
+  .interactive-box h3 {
+    font-size: 1rem;
+    font-weight: 800;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .int-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--hero-bg);
+    color: var(--hero-accent);
+  }
+
+  canvas { display: block; max-width: 100%; border-radius: 10px; }
+
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 14px;
+    align-items: center;
+  }
+  .ctrl-btn {
+    padding: 8px 18px;
+    border-radius: 8px;
+    border: 2px solid;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 0.88rem;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .ctrl-btn.venn-btn { border-color: var(--venn-hue); color: var(--venn-hue); background: var(--venn-light); }
+  .ctrl-btn.venn-btn:hover { background: var(--venn-hue); color: white; }
+  .ctrl-btn.table-btn { border-color: var(--table-hue); color: var(--table-hue); background: var(--table-light); }
+  .ctrl-btn.table-btn:hover { background: var(--table-hue); color: white; }
+  .ctrl-btn.tree-btn { border-color: var(--tree-hue); color: var(--tree-hue); background: var(--tree-light); }
+  .ctrl-btn.tree-btn:hover { background: var(--tree-hue); color: white; }
+
+  .output-text {
+    margin-top: 12px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text);
+    min-height: 24px;
+  }
+
+  /* ── SLIDER ── */
+  input[type=range] { cursor: pointer; accent-color: var(--venn-hue); }
+
+  /* ── TWO WAY TABLE ── */
+  .two-way-table { width: 100%; border-collapse: collapse; font-size: 0.93rem; margin: 12px 0; }
+  .two-way-table th, .two-way-table td {
+    border: 2px solid var(--border);
+    padding: 9px 14px;
+    text-align: center;
+  }
+  .two-way-table th { background: var(--table-light); font-weight: 800; color: var(--table-hue); }
+  .two-way-table td.total { background: #f0fdf4; font-weight: 800; }
+  .two-way-table td.highlight { background: #dcfce7; font-weight: 700; }
+  .two-way-table tr:hover td { background: #f9fafb; }
+
+  /* ── QUIZ ── */
+  #quiz-section {
+    background: var(--hero-bg);
+    border-top: 3px solid #b8d4f0;
+  }
+  .quiz-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+  .quiz-header h2 { font-size: 1.75rem; font-weight: 900; color: var(--hero-accent); }
+  .quiz-reset-btn {
+    padding: 9px 22px;
+    background: var(--hero-accent);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 0.92rem;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .quiz-reset-btn:hover { background: #2563eb; }
+
+  .quiz-q {
+    background: white;
+    border-radius: var(--radius);
+    padding: 22px 24px;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow);
+  }
+  .quiz-q .q-num {
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+  }
+  .quiz-q .q-text { font-size: 1rem; font-weight: 700; margin-bottom: 14px; }
+  .quiz-options { display: flex; flex-direction: column; gap: 8px; }
+  .quiz-opt {
+    padding: 10px 16px;
+    border: 2px solid var(--border);
+    border-radius: 9px;
+    background: var(--bg);
+    cursor: pointer;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.93rem;
+    font-weight: 600;
+    text-align: left;
+    transition: all 0.15s;
+  }
+  .quiz-opt:hover:not(:disabled) { border-color: var(--hero-accent); background: #eff6ff; }
+  .quiz-opt.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; }
+  .quiz-opt.incorrect { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+  .quiz-opt:disabled { cursor: default; }
+  .quiz-feedback {
+    margin-top: 10px;
+    font-size: 0.92rem;
+    font-weight: 700;
+    min-height: 22px;
+    display: none;
+  }
+  .quiz-feedback.show { display: block; }
+  .quiz-feedback.fb-correct { color: #15803d; }
+  .quiz-feedback.fb-incorrect { color: #b91c1c; }
+
+  .quiz-score-bar {
+    background: white;
+    border-radius: var(--radius);
+    padding: 22px 24px;
+    box-shadow: var(--shadow);
+    display: none;
+    text-align: center;
+  }
+  .quiz-score-bar.show { display: block; }
+  .score-num { font-size: 2.5rem; font-weight: 900; color: var(--hero-accent); }
+  .score-msg { font-size: 1rem; font-weight: 700; color: var(--text); margin-top: 4px; }
+
+  /* ── WORKED EXAMPLE ── */
+  .worked {
+    background: white;
+    border-radius: var(--radius);
+    border: 2px solid var(--border);
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+  .worked-head {
+    padding: 12px 20px;
+    font-weight: 800;
+    font-size: 0.93rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .worked-head.venn-head { background: var(--venn-light); color: var(--venn-hue); }
+  .worked-head.table-head { background: var(--table-light); color: var(--table-hue); }
+  .worked-head.tree-head { background: var(--tree-light); color: var(--tree-hue); }
+  .worked-body { padding: 18px 20px; display: none; font-size: 0.95rem; }
+  .worked-body.open { display: block; }
+  .step { margin-bottom: 10px; padding-left: 14px; border-left: 3px solid var(--border); }
+
+  /* ── LIST STYLE ── */
+  ul.content-list { padding-left: 20px; margin: 10px 0; }
+  ul.content-list li { margin-bottom: 6px; }
+
+  /* ── KEY VOCAB ── */
+  .vocab-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .vocab-item {
+    background: white;
+    border-radius: 10px;
+    padding: 14px 16px;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.06);
+  }
+  .vocab-item strong { display: block; font-size: 0.92rem; margin-bottom: 4px; }
+  .vocab-item span { font-size: 0.85rem; color: var(--muted); }
+
+  @media (max-width: 600px) {
+    .sticky-nav { gap: 0; overflow-x: auto; justify-content: flex-start; }
+    .nav-btn { padding: 12px 14px; font-size: 0.82rem; }
+    .section { padding: 36px 16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-emoji">🎲</div>
+  <h1>Probability</h1>
+  <p>Year 8 Mathematics · Queensland Curriculum · Three ways to organise and calculate chance</p>
+  <div class="hero-tags">
+    <span class="hero-tag venn">🔵 Venn Diagrams</span>
+    <span class="hero-tag table">📊 Two-Way Tables</span>
+    <span class="hero-tag tree">🌿 Tree Diagrams</span>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav class="sticky-nav" id="mainNav">
+  <button class="nav-btn" onclick="scrollTo('venn-section')">🔵 Venn Diagrams</button>
+  <button class="nav-btn" onclick="scrollTo('table-section')">📊 Two-Way Tables</button>
+  <button class="nav-btn" onclick="scrollTo('tree-section')">🌿 Tree Diagrams</button>
+  <button class="nav-btn" onclick="scrollTo('quiz-section')">✏️ Pop Quiz</button>
+</nav>
+
+<!-- ════════════ VENN DIAGRAMS ════════════ -->
+<section class="section venn" id="venn-section">
+  <div class="topic-header">
+    <div class="topic-icon">🔵</div>
+    <div>
+      <h2>Venn Diagrams</h2>
+      <p style="color:var(--muted);font-size:0.9rem;font-weight:600;">Representing overlapping events</p>
+    </div>
+  </div>
+
+  <p class="prose">A <strong>Venn diagram</strong> uses overlapping circles inside a rectangle (called the <strong>sample space</strong> or universal set ξ) to show how events relate to each other. Each circle represents a set of outcomes.</p>
+
+  <div class="vocab-grid">
+    <div class="vocab-item"><strong>Event</strong><span>A set of outcomes we're interested in</span></div>
+    <div class="vocab-item"><strong>Union (A ∪ B)</strong><span>Outcomes in A <em>or</em> B (or both)</span></div>
+    <div class="vocab-item"><strong>Intersection (A ∩ B)</strong><span>Outcomes in <em>both</em> A and B</span></div>
+    <div class="vocab-item"><strong>Complement (A')</strong><span>Outcomes <em>not</em> in A</span></div>
+    <div class="vocab-item"><strong>Mutually Exclusive</strong><span>No overlap — circles don't intersect</span></div>
+    <div class="vocab-item"><strong>ξ (xi)</strong><span>The universal set — everything possible</span></div>
+  </div>
+
+  <div class="formula">P(A) = <span>number of favourable outcomes ÷ total outcomes</span></div>
+  <div class="formula">P(A ∪ B) = <span>P(A) + P(B) − P(A ∩ B)</span></div>
+
+  <!-- INTERACTIVE VENN -->
+  <div class="interactive-box">
+    <h3>🎮 Interactive Venn Diagram <span class="int-label">Click to explore</span></h3>
+    <p style="font-size:0.88rem;color:var(--muted);margin-bottom:12px;">Click a region to highlight it and see the probability. Use the scenario buttons to switch between examples.</p>
+    <canvas id="vennCanvas" width="520" height="300"></canvas>
+    <div class="controls">
+      <button class="ctrl-btn venn-btn" onclick="setVennScenario(0)">🐶 Pets</button>
+      <button class="ctrl-btn venn-btn" onclick="setVennScenario(1)">⚽ Sports</button>
+      <button class="ctrl-btn venn-btn" onclick="setVennScenario(2)">🎨 Art & Music</button>
+      <button class="ctrl-btn venn-btn" onclick="setVennScenario(3)">Mutually Exclusive</button>
+    </div>
+    <div class="output-text" id="vennOutput">Click a region on the diagram above.</div>
+  </div>
+
+  <p class="prose">To find a probability from a Venn diagram, count the values in your region and divide by the total (all numbers inside the rectangle).</p>
+
+  <!-- WORKED EXAMPLE -->
+  <div class="worked">
+    <div class="worked-head venn-head" onclick="toggleWorked('w1')">📖 Worked Example — Reading a Venn Diagram <span style="margin-left:auto">▼</span></div>
+    <div class="worked-body" id="w1">
+      <p>In a class of 30 students: 18 have a dog, 12 have a cat, and 5 have both. Use a Venn diagram to find the probability that a randomly chosen student has <em>only a dog</em>.</p>
+      <div class="step"><strong>Step 1:</strong> Find "only dog" = 18 − 5 = <strong>13</strong></div>
+      <div class="step"><strong>Step 2:</strong> Find "only cat" = 12 − 5 = <strong>7</strong></div>
+      <div class="step"><strong>Step 3:</strong> Find "neither" = 30 − 13 − 7 − 5 = <strong>5</strong></div>
+      <div class="step"><strong>Step 4:</strong> P(only dog) = 13/30 ≈ <strong>0.43</strong></div>
+      <p style="margin-top:10px;color:var(--muted);font-size:0.88rem;">✔️ Check: 13 + 7 + 5 + 5 = 30 ✓</p>
+    </div>
+  </div>
+
+  <div class="card venn-card tricky">
+    <p><strong>Tricky situation:</strong> Students often write P(A ∪ B) = P(A) + P(B) and <em>forget</em> to subtract P(A ∩ B). This is called <strong>double counting</strong> — the intersection was counted in both A and B, so you must subtract it once.</p>
+    <div class="formula">P(A ∪ B) = P(A) + P(B) − <span>P(A ∩ B)</span></div>
+    <p style="font-size:0.9rem;margin-top:8px;color:#7f1d1d;">If events are mutually exclusive, P(A ∩ B) = 0, so the formula simplifies to P(A) + P(B).</p>
+  </div>
+
+  <div class="card tip">
+    Always check your numbers add up to the total inside ξ. If they don't, you've made an error somewhere!
+  </div>
+
+  <div class="card venn-card">
+    <h3>Complement Rule</h3>
+    <p>The complement A' (read "A prime" or "not A") includes everything <em>outside</em> circle A but still inside ξ.</p>
+    <div class="formula">P(A') = <span>1 − P(A)</span></div>
+    <p style="margin-top:8px;font-size:0.93rem;">Example: If P(rain) = 0.35, then P(no rain) = 1 − 0.35 = <strong>0.65</strong></p>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ════════════ TWO-WAY TABLES ════════════ -->
+<section class="section table-sec" id="table-section">
+  <div class="topic-header">
+    <div class="topic-icon">📊</div>
+    <div>
+      <h2>Two-Way Tables</h2>
+      <p style="color:var(--muted);font-size:0.9rem;font-weight:600;">Organising data across two categories</p>
+    </div>
+  </div>
+
+  <p class="prose">A <strong>two-way table</strong> (also called a <strong>frequency table</strong> or <strong>contingency table</strong>) organises data for two categorical variables. Rows show one category, columns show another, and each cell shows the count (or frequency) for that combination.</p>
+  <p class="prose">They're especially useful for spotting patterns and calculating <strong>conditional probability</strong> — the probability of something <em>given</em> that something else has already happened.</p>
+
+  <div class="vocab-grid">
+    <div class="vocab-item"><strong>Row total</strong><span>Sum of all values in a row</span></div>
+    <div class="vocab-item"><strong>Column total</strong><span>Sum of all values in a column</span></div>
+    <div class="vocab-item"><strong>Grand total</strong><span>Total of all values (bottom-right)</span></div>
+    <div class="vocab-item"><strong>P(A | B)</strong><span>"Probability of A given B"</span></div>
+  </div>
+
+  <div class="formula">P(event) = <span>frequency of event ÷ grand total</span></div>
+  <div class="formula">P(A | B) = <span>P(A ∩ B) ÷ P(B)</span>  (restrict to B's row/column)</div>
+
+  <!-- EXAMPLE TABLE -->
+  <div class="interactive-box">
+    <h3>📋 Interactive Table <span class="int-label">Click a cell</span></h3>
+    <p style="font-size:0.88rem;color:var(--muted);margin-bottom:12px;">100 students were asked about their preferred subject and their favourite after-school activity. Click any cell to see what probability it represents.</p>
+    <div id="tableWrapper"></div>
+    <div class="output-text" id="tableOutput">Click a cell above to explore.</div>
+    <div class="controls" style="margin-top:16px;">
+      <button class="ctrl-btn table-btn" onclick="setTableScenario(0)">📚 Subjects & Activities</button>
+      <button class="ctrl-btn table-btn" onclick="setTableScenario(1)">🏃 Sport & Gender</button>
+    </div>
+  </div>
+
+  <!-- WORKED EXAMPLE -->
+  <div class="worked">
+    <div class="worked-head table-head" onclick="toggleWorked('w2')">📖 Worked Example — Finding Probabilities from a Table <span style="margin-left:auto">▼</span></div>
+    <div class="worked-body" id="w2">
+      <table class="two-way-table" style="margin-bottom:14px;">
+        <tr><th></th><th>Likes maths</th><th>Doesn't like maths</th><th>Total</th></tr>
+        <tr><td style="font-weight:700">Year 7</td><td>15</td><td>25</td><td class="total">40</td></tr>
+        <tr><td style="font-weight:700">Year 8</td><td>22</td><td>18</td><td class="total">40</td></tr>
+        <tr><td style="font-weight:700">Year 9</td><td>12</td><td>8</td><td class="total">20</td></tr>
+        <tr><td class="total">Total</td><td class="total">49</td><td class="total">51</td><td class="total">100</td></tr>
+      </table>
+      <div class="step"><strong>Q: What is P(Year 8 AND likes maths)?</strong><br>= 22 ÷ 100 = <strong>0.22</strong></div>
+      <div class="step"><strong>Q: What is P(likes maths)?</strong><br>= 49 ÷ 100 = <strong>0.49</strong></div>
+      <div class="step"><strong>Q: Given a student is in Year 8, what is P(likes maths)?</strong><br>→ Restrict to Year 8 row: 22 out of 40<br>= 22 ÷ 40 = <strong>0.55</strong></div>
+    </div>
+  </div>
+
+  <div class="card table-card tricky">
+    <p><strong>Tricky situation: "Given" means restrict your sample space!</strong></p>
+    <p style="margin-top:8px;font-size:0.93rem;">When the question says <em>"given that the student is in Year 8"</em>, you no longer use the grand total (100). You use the Year 8 row total (40). Always identify <em>which row or column</em> defines your new, restricted sample space.</p>
+  </div>
+
+  <div class="card table-card tricky">
+    <p><strong>Tricky situation: Relative frequency vs probability</strong></p>
+    <p style="margin-top:8px;font-size:0.93rem;">A two-way table of <em>survey results</em> gives <strong>experimental probability</strong> (relative frequency). This is an <em>estimate</em> based on real data — not a theoretical probability. The more data collected, the closer the estimate is to the true probability.</p>
+  </div>
+
+  <div class="card tip">
+    Always add up rows, columns, and the grand total to double-check your table before answering any question!
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ════════════ TREE DIAGRAMS ════════════ -->
+<section class="section tree-sec" id="tree-section">
+  <div class="topic-header">
+    <div class="topic-icon">🌿</div>
+    <div>
+      <h2>Tree Diagrams</h2>
+      <p style="color:var(--muted);font-size:0.9rem;font-weight:600;">Multi-stage experiments & listing outcomes</p>
+    </div>
+  </div>
+
+  <p class="prose">A <strong>tree diagram</strong> maps out all possible outcomes for experiments with <strong>two or more stages</strong>. Each branch represents a possible outcome, and the probability is written on each branch. Multiply along branches, add between branches.</p>
+
+  <div class="vocab-grid">
+    <div class="vocab-item"><strong>Stage</strong><span>One step in the experiment</span></div>
+    <div class="vocab-item"><strong>Branch</strong><span>One possible outcome at a stage</span></div>
+    <div class="vocab-item"><strong>Leaf</strong><span>A final outcome at the end of all branches</span></div>
+    <div class="vocab-item"><strong>With replacement</strong><span>Item is returned — probabilities stay the same</span></div>
+    <div class="vocab-item"><strong>Without replacement</strong><span>Item removed — probabilities change</span></div>
+    <div class="vocab-item"><strong>Independent</strong><span>One outcome doesn't affect the other</span></div>
+  </div>
+
+  <div class="formula">P(path) = <span>product of all branch probabilities along that path</span></div>
+  <div class="formula">P(event) = <span>sum of all path probabilities that give the event</span></div>
+  <div class="formula">All branch probabilities at each stage must <span>add to 1</span></div>
+
+  <!-- INTERACTIVE TREE -->
+  <div class="interactive-box">
+    <h3>🌿 Interactive Tree Diagram <span class="int-label">Click a scenario</span></h3>
+    <p style="font-size:0.88rem;color:var(--muted);margin-bottom:12px;">Click a leaf (final outcome) to see how to calculate its probability. Switch between scenarios below.</p>
+    <canvas id="treeCanvas" width="600" height="340"></canvas>
+    <div class="controls">
+      <button class="ctrl-btn tree-btn" onclick="setTreeScenario(0)">🪙 Two Coin Flips</button>
+      <button class="ctrl-btn tree-btn" onclick="setTreeScenario(1)">🎒 Bag (with replacement)</button>
+      <button class="ctrl-btn tree-btn" onclick="setTreeScenario(2)">🎒 Bag (without replacement)</button>
+    </div>
+    <div class="output-text" id="treeOutput">Click a leaf on the tree above.</div>
+  </div>
+
+  <!-- WORKED EXAMPLE -->
+  <div class="worked">
+    <div class="worked-head tree-head" onclick="toggleWorked('w3')">📖 Worked Example — With vs Without Replacement <span style="margin-left:auto">▼</span></div>
+    <div class="worked-body" id="w3">
+      <p>A bag has 3 red and 2 blue marbles. Two marbles are picked. Find P(both red) <em>with</em> and <em>without</em> replacement.</p>
+      <div class="step">
+        <strong>With replacement:</strong><br>
+        P(R then R) = 3/5 × 3/5 = <strong>9/25 = 0.36</strong><br>
+        <span style="font-size:0.85rem;color:var(--muted)">Probabilities stay the same on each pick.</span>
+      </div>
+      <div class="step">
+        <strong>Without replacement:</strong><br>
+        P(R then R) = 3/5 × 2/4 = 6/20 = <strong>3/10 = 0.30</strong><br>
+        <span style="font-size:0.85rem;color:var(--muted)">After removing one red, only 2 reds remain in 4 total.</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="worked">
+    <div class="worked-head tree-head" onclick="toggleWorked('w4')">📖 Worked Example — Finding P(at least one) <span style="margin-left:auto">▼</span></div>
+    <div class="worked-body" id="w4">
+      <p>A fair coin is flipped twice. Find P(at least one Head).</p>
+      <div class="step"><strong>Method 1 (list paths):</strong><br>HH = 1/4, HT = 1/4, TH = 1/4, TT = 1/4<br>At least one H: HH + HT + TH = 3/4</div>
+      <div class="step"><strong>Method 2 (complement):</strong><br>P(at least one H) = 1 − P(no heads) = 1 − P(TT) = 1 − 1/4 = <strong>3/4</strong></div>
+      <div style="background:#f3effe;border-radius:8px;padding:10px 14px;margin-top:8px;font-size:0.9rem;color:#3b0764;font-weight:700;">
+        💜 Tip: "At least one" is almost always easier using the <strong>complement method</strong>.
+      </div>
+    </div>
+  </div>
+
+  <div class="card tree-card tricky">
+    <p><strong>Tricky situation: Without replacement changes the denominator!</strong></p>
+    <p style="margin-top:8px;font-size:0.93rem;">When items are NOT replaced, the total decreases by 1 each time AND the number of that item decreases by 1. Students often forget to change the denominator (e.g., using 5 instead of 4 on the second pick from a bag of 5).</p>
+  </div>
+
+  <div class="card tree-card tricky">
+    <p><strong>Tricky situation: "Or" means add paths, not multiply</strong></p>
+    <p style="margin-top:8px;font-size:0.93rem;">To find P(red then blue OR blue then red), calculate each path <em>separately</em> (multiply branches), then <em>add</em> the two results. Never multiply two full path probabilities together to find an "or".</p>
+  </div>
+
+  <div class="card tip">
+    As a check: add ALL your leaf probabilities together. They must always equal 1. If they don't, recheck your branch probabilities!
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ════════════ POP QUIZ ════════════ -->
+<section class="section" id="quiz-section">
+  <div class="quiz-header">
+    <div>
+      <div style="font-size:1.75rem">✏️</div>
+      <h2 style="color:#1d4ed8">Pop Quiz</h2>
+      <p style="font-size:0.9rem;color:var(--muted);font-weight:600;">10 questions · Instant feedback</p>
+    </div>
+    <button class="quiz-reset-btn" onclick="resetQuiz()">🔄 Reset Quiz</button>
+  </div>
+  <div id="quizContainer"></div>
+  <div class="quiz-score-bar" id="quizScore">
+    <div class="score-num" id="scoreNum"></div>
+    <div class="score-msg" id="scoreMsg"></div>
+  </div>
+</section>
+
+<div style="height:60px;"></div>
+
+<script>
+// ──────────────────────────────────────────
+//  NAV SCROLL
+// ──────────────────────────────────────────
+function scrollTo(id) {
+  document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+}
+
+// Highlight nav on scroll
+const sections = ['venn-section','table-section','tree-section','quiz-section'];
+const navClasses = ['active-venn','active-table','active-tree','active-quiz'];
+window.addEventListener('scroll', () => {
+  const btns = document.querySelectorAll('.nav-btn');
+  btns.forEach((b,i) => b.className = 'nav-btn');
+  let current = 0;
+  sections.forEach((id, i) => {
+    const el = document.getElementById(id);
+    if (el && window.scrollY >= el.offsetTop - 120) current = i;
+  });
+  btns[current].classList.add(navClasses[current]);
+});
+
+// ──────────────────────────────────────────
+//  WORKED EXAMPLE TOGGLE
+// ──────────────────────────────────────────
+function toggleWorked(id) {
+  const body = document.getElementById(id);
+  body.classList.toggle('open');
+}
+
+// ──────────────────────────────────────────
+//  VENN DIAGRAM INTERACTIVE
+// ──────────────────────────────────────────
+const vennScenarios = [
+  {
+    title: "Pets",
+    a: "Dog", b: "Cat",
+    onlyA: 13, both: 5, onlyB: 7, neither: 5, total: 30,
+    desc: "30 students: 18 have a dog, 12 have a cat, 5 have both."
+  },
+  {
+    title: "Sports",
+    a: "Soccer", b: "Netball",
+    onlyA: 14, both: 6, onlyB: 10, neither: 10, total: 40,
+    desc: "40 students: 20 play soccer, 16 play netball, 6 play both."
+  },
+  {
+    title: "Art & Music",
+    a: "Art", b: "Music",
+    onlyA: 8, both: 9, onlyB: 11, neither: 12, total: 40,
+    desc: "40 students: 17 do art, 20 do music, 9 do both."
+  },
+  {
+    title: "Mutually Exclusive",
+    a: "Cricket", b: "Swimming",
+    onlyA: 12, both: 0, onlyB: 18, neither: 10, total: 40,
+    desc: "40 students: 12 play cricket, 18 swim, nobody does both (mutually exclusive)."
+  }
+];
+
+let vennScene = 0;
+let vennSelected = null;
+
+function setVennScenario(i) {
+  vennScene = i;
+  vennSelected = null;
+  document.getElementById('vennOutput').textContent = vennScenarios[i].desc + ' — Click a region!';
+  drawVenn();
+}
+
+function drawVenn(selected) {
+  const canvas = document.getElementById('vennCanvas');
+  const ctx = canvas.getContext('2d');
+  const s = vennScenarios[vennScene];
+  const W = canvas.width, H = canvas.height;
+  ctx.clearRect(0, 0, W, H);
+
+  const cx1 = W * 0.37, cx2 = W * 0.63, cy = H * 0.52, r = H * 0.35;
+
+  // Background (ξ)
+  ctx.fillStyle = '#f0f6ff';
+  ctx.strokeStyle = '#93c5fd';
+  ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.roundRect(20, 20, W-40, H-40, 14); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#2563eb'; ctx.font = 'bold 14px Nunito'; ctx.fillText('ξ', 34, 42);
+
+  // Create clipping regions
+  // Determine colors
+  const regions = ['onlyA', 'both', 'onlyB', 'neither'];
+
+  function isInA(x, y) { return Math.hypot(x-cx1, y-cy) <= r; }
+  function isInB(x, y) { return Math.hypot(x-cx2, y-cy) <= r; }
+
+  const fillMap = {
+    onlyA: selected === 'onlyA' ? '#f97316' : '#fddcca',
+    both: selected === 'both' ? '#ef4444' : '#fca5a5',
+    onlyB: selected === 'onlyB' ? '#0e9e7e' : '#a7f3d0',
+    neither: selected === 'neither' ? '#6366f1' : '#e0e7ff',
+  };
+
+  // Draw ξ background (neither region)
+  ctx.fillStyle = fillMap.neither;
+  ctx.beginPath(); ctx.roundRect(20, 20, W-40, H-40, 14); ctx.fill();
+
+  // Draw circle A region (only A)
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(cx1, cy, r, 0, Math.PI*2);
+  ctx.clip();
+  ctx.fillStyle = fillMap.onlyA;
+  ctx.fillRect(0, 0, W, H);
+  ctx.restore();
+
+  // Draw circle B region (only B)
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(cx2, cy, r, 0, Math.PI*2);
+  ctx.clip();
+  ctx.fillStyle = fillMap.onlyB;
+  ctx.fillRect(0, 0, W, H);
+  ctx.restore();
+
+  // Intersection
+  ctx.save();
+  ctx.beginPath(); ctx.arc(cx1, cy, r, 0, Math.PI*2);
+  ctx.clip();
+  ctx.beginPath(); ctx.arc(cx2, cy, r, 0, Math.PI*2);
+  ctx.clip();
+  ctx.fillStyle = fillMap.both;
+  ctx.fillRect(0, 0, W, H);
+  ctx.restore();
+
+  // Circle borders
+  ctx.strokeStyle = '#e8531a'; ctx.lineWidth = 2.5;
+  ctx.beginPath(); ctx.arc(cx1, cy, r, 0, Math.PI*2); ctx.stroke();
+  ctx.strokeStyle = '#0e9e7e';
+  ctx.beginPath(); ctx.arc(cx2, cy, r, 0, Math.PI*2); ctx.stroke();
+
+  // Labels
+  ctx.fillStyle = '#7a2300'; ctx.font = 'bold 15px Nunito';
+  ctx.fillText(s.a, cx1 - r + 8, cy - r + 22);
+  ctx.fillStyle = '#064e3b';
+  ctx.fillText(s.b, cx2 + r - 8 - ctx.measureText(s.b).width, cy - r + 22);
+
+  // Numbers
+  ctx.font = 'bold 22px Fira Code'; ctx.textAlign = 'center';
+  ctx.fillStyle = selected === 'onlyA' ? 'white' : '#7a2300';
+  if (s.both > 0) ctx.fillText(s.onlyA, cx1 - r * 0.5, cy + 7);
+  else ctx.fillText(s.onlyA, cx1, cy + 7);
+  ctx.fillStyle = selected === 'both' ? 'white' : '#7f1d1d';
+  ctx.fillText(s.both, (cx1+cx2)/2, cy + 7);
+  ctx.fillStyle = selected === 'onlyB' ? 'white' : '#064e3b';
+  if (s.both > 0) ctx.fillText(s.onlyB, cx2 + r * 0.5, cy + 7);
+  else ctx.fillText(s.onlyB, cx2, cy + 7);
+  ctx.fillStyle = selected === 'neither' ? 'white' : '#3730a3';
+  ctx.fillText(s.neither, W - 52, H - 44);
+
+  ctx.textAlign = 'left';
+}
+
+function getVennRegion(x, y) {
+  const s = vennScenarios[vennScene];
+  const canvas = document.getElementById('vennCanvas');
+  const W = canvas.width, H = canvas.height;
+  const cx1 = W * 0.37, cx2 = W * 0.63, cy = H * 0.52, r = H * 0.35;
+  const inA = Math.hypot(x-cx1, y-cy) <= r;
+  const inB = Math.hypot(x-cx2, y-cy) <= r;
+  if (inA && inB) return 'both';
+  if (inA) return 'onlyA';
+  if (inB) return 'onlyB';
+  if (x > 20 && x < W-20 && y > 20 && y < H-20) return 'neither';
+  return null;
+}
+
+document.getElementById('vennCanvas').addEventListener('click', function(e) {
+  const rect = this.getBoundingClientRect();
+  const scaleX = this.width / rect.width;
+  const scaleY = this.height / rect.height;
+  const x = (e.clientX - rect.left) * scaleX;
+  const y = (e.clientY - rect.top) * scaleY;
+  const region = getVennRegion(x, y);
+  if (!region) return;
+  vennSelected = region;
+  drawVenn(region);
+  const s = vennScenarios[vennScene];
+  const msgs = {
+    onlyA: `Only ${s.a}: ${s.onlyA} students.  P(only ${s.a}) = ${s.onlyA}/${s.total} ≈ ${(s.onlyA/s.total).toFixed(3)}`,
+    both: `Both ${s.a} AND ${s.b}: ${s.both} students.  P(${s.a} ∩ ${s.b}) = ${s.both}/${s.total} ≈ ${(s.both/s.total).toFixed(3)}`,
+    onlyB: `Only ${s.b}: ${s.onlyB} students.  P(only ${s.b}) = ${s.onlyB}/${s.total} ≈ ${(s.onlyB/s.total).toFixed(3)}`,
+    neither: `Neither ${s.a} nor ${s.b}: ${s.neither} students.  P(neither) = ${s.neither}/${s.total} ≈ ${(s.neither/s.total).toFixed(3)}`
+  };
+  document.getElementById('vennOutput').textContent = msgs[region];
+});
+
+document.getElementById('vennCanvas').addEventListener('mousemove', function(e) {
+  const rect = this.getBoundingClientRect();
+  const scaleX = this.width / rect.width;
+  const scaleY = this.height / rect.height;
+  const x = (e.clientX - rect.left) * scaleX;
+  const y = (e.clientY - rect.top) * scaleY;
+  this.style.cursor = getVennRegion(x, y) ? 'pointer' : 'default';
+});
+
+// Initial draw
+drawVenn(null);
+document.getElementById('vennOutput').textContent = vennScenarios[0].desc + ' — Click a region!';
+
+// ──────────────────────────────────────────
+//  TWO-WAY TABLE INTERACTIVE
+// ──────────────────────────────────────────
+const tableScenarios = [
+  {
+    rows: ['Maths', 'English', 'Science'],
+    cols: ['Sport', 'Music', 'Gaming'],
+    data: [[8,10,7],[6,9,5],[10,4,6]],
+    rowLabel: 'Favourite Subject',
+    colLabel: 'After-school Activity'
+  },
+  {
+    rows: ['Male', 'Female'],
+    cols: ['Football', 'Basketball', 'Swimming', 'Tennis'],
+    data: [[18,12,8,7],[10,15,14,6]],
+    rowLabel: 'Gender',
+    colLabel: 'Preferred Sport'
+  }
+];
+
+let tableScene = 0;
+
+function setTableScenario(i) {
+  tableScene = i;
+  renderTable();
+  document.getElementById('tableOutput').textContent = 'Click a cell above to explore.';
+}
+
+function renderTable() {
+  const s = tableScenarios[tableScene];
+  const rows = s.rows, cols = s.cols, data = s.data;
+  const rowTotals = rows.map((_, i) => data[i].reduce((a,b)=>a+b,0));
+  const colTotals = cols.map((_, j) => data.reduce((a,r)=>a+r[j],0));
+  const grand = rowTotals.reduce((a,b)=>a+b,0);
+
+  let html = `<div style="overflow-x:auto"><table class="two-way-table">`;
+  html += `<tr><th>${s.rowLabel} / ${s.colLabel}</th>`;
+  cols.forEach(c => html += `<th>${c}</th>`);
+  html += `<th>Row Total</th></tr>`;
+  rows.forEach((r, i) => {
+    html += `<tr><td style="font-weight:800;background:#f0fdf4;color:#065f46">${r}</td>`;
+    data[i].forEach((v, j) => {
+      html += `<td class="cell-data" data-row="${i}" data-col="${j}" style="cursor:pointer" onclick="tableClick(${i},${j})">${v}</td>`;
+    });
+    html += `<td class="total">${rowTotals[i]}</td></tr>`;
+  });
+  html += `<tr><td class="total">Col Total</td>`;
+  colTotals.forEach(t => html += `<td class="total">${t}</td>`);
+  html += `<td class="total">${grand}</td></tr></table></div>`;
+  document.getElementById('tableWrapper').innerHTML = html;
+}
+
+function tableClick(row, col) {
+  const s = tableScenarios[tableScene];
+  const data = s.data;
+  const rowTotals = s.rows.map((_, i) => data[i].reduce((a,b)=>a+b,0));
+  const colTotals = s.cols.map((_, j) => data.reduce((a,r)=>a+r[j],0));
+  const grand = rowTotals.reduce((a,b)=>a+b,0);
+  const v = data[row][col];
+  const rt = rowTotals[row];
+  const ct = colTotals[col];
+  const r = s.rows[row], c = s.cols[col];
+
+  // Highlight
+  document.querySelectorAll('.cell-data').forEach(el => el.style.background = '');
+  document.querySelector(`[data-row="${row}"][data-col="${col}"]`).style.background = '#bef264';
+
+  const pJoint = (v/grand).toFixed(3);
+  const pGivenRow = (v/rt).toFixed(3);
+  const pGivenCol = (v/ct).toFixed(3);
+
+  document.getElementById('tableOutput').innerHTML =
+    `<b>${r} & ${c}:</b> ${v} students. &nbsp;` +
+    `P(${r} ∩ ${c}) = ${v}/${grand} = ${pJoint} &nbsp;|&nbsp; ` +
+    `P(${c} | ${r}) = ${v}/${rt} = ${pGivenRow} &nbsp;|&nbsp; ` +
+    `P(${r} | ${c}) = ${v}/${ct} = ${pGivenCol}`;
+}
+
+renderTable();
+
+// ──────────────────────────────────────────
+//  TREE DIAGRAM INTERACTIVE
+// ──────────────────────────────────────────
+const treeScenarios = [
+  {
+    label: 'Two Coin Flips',
+    s1: [{label:'H', p:'1/2', pv:0.5}, {label:'T', p:'1/2', pv:0.5}],
+    s2Fn: () => [{label:'H', p:'1/2', pv:0.5}, {label:'T', p:'1/2', pv:0.5}]
+  },
+  {
+    label: 'Bag (with replacement) — 3R 2B',
+    s1: [{label:'R', p:'3/5', pv:3/5}, {label:'B', p:'2/5', pv:2/5}],
+    s2Fn: (s1) => s1.label==='R'
+      ? [{label:'R',p:'3/5',pv:3/5},{label:'B',p:'2/5',pv:2/5}]
+      : [{label:'R',p:'3/5',pv:3/5},{label:'B',p:'2/5',pv:2/5}]
+  },
+  {
+    label: 'Bag (without replacement) — 3R 2B',
+    s1: [{label:'R', p:'3/5', pv:3/5}, {label:'B', p:'2/5', pv:2/5}],
+    s2Fn: (s1) => s1.label==='R'
+      ? [{label:'R',p:'2/4',pv:2/4},{label:'B',p:'2/4',pv:2/4}]
+      : [{label:'R',p:'3/4',pv:3/4},{label:'B',p:'1/4',pv:1/4}]
+  }
+];
+
+let treeScene = 0;
+let treeHits = [];
+
+function setTreeScenario(i) {
+  treeScene = i;
+  treeHits = [];
+  document.getElementById('treeOutput').textContent = 'Click a leaf on the tree above.';
+  drawTree(-1);
+}
+
+function drawTree(hitIdx) {
+  const canvas = document.getElementById('treeCanvas');
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  ctx.clearRect(0, 0, W, H);
+
+  const sc = treeScenarios[treeScene];
+  const s1 = sc.s1;
+  const leaves = [];
+  treeHits = [];
+
+  const x0 = 40, xm = 220, x1 = 430, textX = 470;
+  const spacing1 = H / (s1.length + 1);
+
+  ctx.font = '13px Nunito';
+
+  s1.forEach((branch1, i1) => {
+    const y1 = spacing1 * (i1 + 1);
+    const s2 = sc.s2Fn(branch1);
+    const spacing2 = H / (s1.length * s2.length + 1);
+
+    s2.forEach((branch2, i2) => {
+      const y2 = spacing2 * (i1 * s2.length + i2 + 1);
+      const isHit = hitIdx === (i1 * s2.length + i2);
+      const leafColor = isHit ? '#7c3aed' : '#6b7280';
+
+      // Stage 2 branch
+      ctx.strokeStyle = isHit ? '#7c3aed' : '#d1d5db';
+      ctx.lineWidth = isHit ? 2.5 : 1.5;
+      ctx.beginPath(); ctx.moveTo(xm, y1); ctx.lineTo(x1, y2); ctx.stroke();
+
+      // Branch 2 probability
+      const mx = (xm + x1) / 2 + 6, my = (y1 + y2) / 2 - 5;
+      ctx.fillStyle = isHit ? '#7c3aed' : '#9ca3af';
+      ctx.font = isHit ? 'bold 12px Fira Code' : '12px Fira Code';
+      ctx.fillText(branch2.p, mx, my);
+
+      // Leaf node
+      ctx.fillStyle = isHit ? '#7c3aed' : '#c4b0f8';
+      ctx.beginPath(); ctx.arc(x1, y2, 10, 0, Math.PI*2); ctx.fill();
+      ctx.fillStyle = 'white';
+      ctx.font = 'bold 10px Nunito';
+      ctx.textAlign = 'center';
+      ctx.fillText(branch2.label, x1, y2+4);
+      ctx.textAlign = 'left';
+
+      // Leaf label
+      const outcome = branch1.label + branch2.label;
+      const prob = (branch1.pv * branch2.pv);
+      ctx.fillStyle = isHit ? '#3b0764' : '#374151';
+      ctx.font = isHit ? 'bold 13px Nunito' : '12px Nunito';
+      ctx.fillText(outcome + '  ' + prob.toFixed(4).replace(/0+$/,'').replace(/\.$/,''), textX, y2 + 4);
+
+      treeHits.push({ x: x1, y: y2, outcome, prob, p1: branch1, p2: branch2 });
+    });
+
+    // Stage 1 branch
+    ctx.strokeStyle = '#d1d5db'; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(x0, H/2); ctx.lineTo(xm, y1); ctx.stroke();
+
+    // Branch 1 probability
+    ctx.fillStyle = '#9ca3af'; ctx.font = '12px Fira Code';
+    ctx.fillText(branch1.p, (x0+xm)/2 - 14, (H/2+y1)/2 - 4);
+
+    // Stage 1 node
+    ctx.fillStyle = '#e8531a';
+    ctx.beginPath(); ctx.arc(xm, y1, 12, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = 'white'; ctx.font = 'bold 11px Nunito'; ctx.textAlign = 'center';
+    ctx.fillText(branch1.label, xm, y1+4);
+    ctx.textAlign = 'left';
+  });
+
+  // Root node
+  ctx.fillStyle = '#1d4ed8';
+  ctx.beginPath(); ctx.arc(x0, H/2, 14, 0, Math.PI*2); ctx.fill();
+  ctx.fillStyle = 'white'; ctx.font = 'bold 11px Nunito'; ctx.textAlign = 'center';
+  ctx.fillText('Start', x0, H/2+4);
+  ctx.textAlign = 'left';
+
+  // Stage labels
+  ctx.fillStyle = '#6b7280'; ctx.font = '12px Nunito';
+  ctx.fillText('Stage 1', xm - 20, 16);
+  ctx.fillText('Stage 2', x1 - 20, 16);
+  ctx.fillText('Outcome / P', textX, 16);
+}
+
+document.getElementById('treeCanvas').addEventListener('click', function(e) {
+  const rect = this.getBoundingClientRect();
+  const scaleX = this.width / rect.width;
+  const scaleY = this.height / rect.height;
+  const x = (e.clientX - rect.left) * scaleX;
+  const y = (e.clientY - rect.top) * scaleY;
+
+  let hit = -1;
+  treeHits.forEach((h, i) => {
+    if (Math.hypot(x - h.x, y - h.y) < 18) hit = i;
+  });
+
+  if (hit === -1) return;
+  drawTree(hit);
+  const h = treeHits[hit];
+  document.getElementById('treeOutput').textContent =
+    `Path "${h.outcome}": ${h.p1.p} × ${h.p2.p} = ${(h.p1.pv * h.p2.pv).toFixed(4)} — Multiply along the branches!`;
+});
+
+document.getElementById('treeCanvas').addEventListener('mousemove', function(e) {
+  const rect = this.getBoundingClientRect();
+  const scaleX = this.width / rect.width;
+  const scaleY = this.height / rect.height;
+  const x = (e.clientX - rect.left) * scaleX;
+  const y = (e.clientY - rect.top) * scaleY;
+  let hit = false;
+  treeHits.forEach(h => { if (Math.hypot(x - h.x, y - h.y) < 18) hit = true; });
+  this.style.cursor = hit ? 'pointer' : 'default';
+});
+
+drawTree(-1);
+
+// ──────────────────────────────────────────
+//  POP QUIZ
+// ──────────────────────────────────────────
+const quizData = [
+  {
+    topic: 'Venn Diagrams',
+    q: 'In a Venn diagram, 30 students were surveyed. 18 play sport, 14 read books, and 6 do both. How many students do NEITHER?',
+    opts: ['4','6','10','14'],
+    ans: 0,
+    explain: '18 + 14 − 6 = 26 do sport or reading (or both). 30 − 26 = 4 do neither.'
+  },
+  {
+    topic: 'Venn Diagrams',
+    q: 'In a class of 25, events A and B are mutually exclusive. P(A) = 0.4, P(B) = 0.3. What is P(A ∪ B)?',
+    opts: ['0.1','0.12','0.7','1.0'],
+    ans: 2,
+    explain: 'Mutually exclusive means P(A ∩ B) = 0. So P(A ∪ B) = 0.4 + 0.3 = 0.7.'
+  },
+  {
+    topic: 'Venn Diagrams',
+    q: 'P(A) = 0.5, P(B) = 0.4, P(A ∩ B) = 0.2. What is P(A ∪ B)?',
+    opts: ['0.90','0.70','0.50','0.30'],
+    ans: 1,
+    explain: 'P(A ∪ B) = P(A) + P(B) − P(A ∩ B) = 0.5 + 0.4 − 0.2 = 0.7.'
+  },
+  {
+    topic: 'Two-Way Tables',
+    q: 'A table shows 50 students: 20 males (12 prefer maths, 8 prefer English), 30 females (10 prefer maths, 20 prefer English). What is P(prefers maths)?',
+    opts: ['12/50','22/50','10/50','20/50'],
+    ans: 1,
+    explain: '12 + 10 = 22 students prefer maths out of 50 total. P = 22/50.'
+  },
+  {
+    topic: 'Two-Way Tables',
+    q: 'Using the same table (50 students, 30 female, 20 prefer English among females). What is P(prefers English | female)?',
+    opts: ['20/50','28/50','20/30','8/50'],
+    ans: 2,
+    explain: '"Given female" restricts to the female row (30 students). P = 20/30. The grand total is not used.'
+  },
+  {
+    topic: 'Two-Way Tables',
+    q: 'A two-way table is filled from a survey of 80 students. What type of probability does this give?',
+    opts: ['Theoretical probability','Experimental probability','Geometric probability','Uniform probability'],
+    ans: 1,
+    explain: 'Survey data gives experimental (relative frequency) probability — it is an estimate based on observed results, not a theoretical calculation.'
+  },
+  {
+    topic: 'Tree Diagrams',
+    q: 'A coin is flipped then a die is rolled (1–6). How many outcomes are on the tree diagram in total?',
+    opts: ['8','10','12','16'],
+    ans: 2,
+    explain: '2 coin outcomes × 6 die outcomes = 12 total leaves on the tree.'
+  },
+  {
+    topic: 'Tree Diagrams',
+    q: 'A bag has 4 red and 1 blue marble. Two marbles are drawn WITHOUT replacement. What is P(red then blue)?',
+    opts: ['4/25','1/5','3/20','2/5'],
+    ans: 1,
+    explain: 'P(R) = 4/5. After removing a red, only 1 blue remains in 4 total, so P(B) = 1/4. P(R then B) = 4/5 × 1/4 = 4/20 = 1/5.'
+  },
+  {
+    topic: 'Tree Diagrams',
+    q: 'A fair coin is tossed twice. What is P(at least one tail)?',
+    opts: ['1/4','1/2','3/4','1'],
+    ans: 2,
+    explain: 'P(no tails) = P(HH) = 1/4. P(at least one tail) = 1 − 1/4 = 3/4. Using the complement is the easiest method!'
+  },
+  {
+    topic: 'Tree Diagrams',
+    q: 'P(rain on Saturday) = 0.6. P(rain on Sunday) = 0.7. Both days are independent. What is P(it rains on both days)?',
+    opts: ['0.42','0.13','0.28','1.30'],
+    ans: 0,
+    explain: 'Independent events: multiply along branches. P(rain Sat AND rain Sun) = 0.6 × 0.7 = 0.42.'
+  }
+];
+
+let quizAnswered = new Array(quizData.length).fill(false);
+let quizScore = 0;
+
+function buildQuiz() {
+  quizAnswered = new Array(quizData.length).fill(false);
+  quizScore = 0;
+  const container = document.getElementById('quizContainer');
+  container.innerHTML = '';
+  document.getElementById('quizScore').classList.remove('show');
+
+  quizData.forEach((q, qi) => {
+    const div = document.createElement('div');
+    div.className = 'quiz-q';
+    div.id = `qq${qi}`;
+
+    const topicColors = {
+      'Venn Diagrams': 'var(--venn-hue)',
+      'Two-Way Tables': 'var(--table-hue)',
+      'Tree Diagrams': 'var(--tree-hue)'
+    };
+
+    div.innerHTML = `
+      <div class="q-num" style="color:${topicColors[q.topic]||'var(--muted)'}">${q.topic} · Question ${qi+1}</div>
+      <div class="q-text">${q.q}</div>
+      <div class="quiz-options" id="opts${qi}">
+        ${q.opts.map((o, oi) => `
+          <button class="quiz-opt" id="opt${qi}_${oi}" onclick="answerQuiz(${qi},${oi})">
+            <span style="font-weight:800;margin-right:6px">${['A','B','C','D'][oi]}.</span>${o}
+          </button>
+        `).join('')}
+      </div>
+      <div class="quiz-feedback" id="fb${qi}"></div>
+    `;
+    container.appendChild(div);
+  });
+}
+
+function answerQuiz(qi, chosen) {
+  if (quizAnswered[qi]) return;
+  quizAnswered[qi] = true;
+
+  const q = quizData[qi];
+  const correct = chosen === q.ans;
+  if (correct) quizScore++;
+
+  // Disable all options
+  q.opts.forEach((_, oi) => {
+    const btn = document.getElementById(`opt${qi}_${oi}`);
+    btn.disabled = true;
+    if (oi === q.ans) btn.classList.add('correct');
+    else if (oi === chosen && !correct) btn.classList.add('incorrect');
+  });
+
+  const fb = document.getElementById(`fb${qi}`);
+  fb.textContent = correct
+    ? `✅ Correct! ${q.explain}`
+    : `❌ Not quite. The answer is ${['A','B','C','D'][q.ans]}. ${q.explain}`;
+  fb.className = `quiz-feedback show ${correct ? 'fb-correct' : 'fb-incorrect'}`;
+
+  // Check if all answered
+  if (quizAnswered.every(Boolean)) showScore();
+}
+
+function showScore() {
+  const sc = document.getElementById('quizScore');
+  sc.classList.add('show');
+  document.getElementById('scoreNum').textContent = `${quizScore} / ${quizData.length}`;
+  const msgs = ['Keep practising — review the examples above! 📚',
+    'Good effort! Review the tricky sections. 💪',
+    'Nice work! Almost there. 👍',
+    'Excellent! You\'ve nailed probability! 🌟'];
+  const idx = quizScore <= 4 ? 0 : quizScore <= 6 ? 1 : quizScore <= 8 ? 2 : 3;
+  document.getElementById('scoreMsg').textContent = msgs[idx];
+  sc.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function resetQuiz() {
+  buildQuiz();
+  document.getElementById('quiz-section').scrollIntoView({ behavior: 'smooth' });
+}
+
+buildQuiz();
+</script>
+</body>
+</html>
